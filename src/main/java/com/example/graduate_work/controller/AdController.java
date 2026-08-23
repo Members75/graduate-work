@@ -13,16 +13,14 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @Tag(name = "Объявления")
-@RequestMapping(ApiPath.ADS)
+@RequestMapping(ApiPath.PATH_ADS)
 public class AdController {
 
-    // ИСПРАВЛЕНО: multipart/form-data для загрузки изображения + данных объявления
     @Operation(summary = "Создание объявления с изображением", operationId = "createAdWithImage")
     @ApiResponse(responseCode = "201", description = "Created",
             content = @Content(schema = @Schema(type = "integer", format = "int32", example = "123")))
@@ -32,7 +30,7 @@ public class AdController {
             @RequestPart(value = "image", required = false) MultipartFile image) {
 
         // TODO: сохранить объявление и файл, вернуть реальный ID из БД
-        Integer newId = 123; // ЗАМЕНИТЬ на реальное сохранение в БД
+        Integer newId = 123;
         return ResponseEntity.status(201).body(newId);
     }
 
