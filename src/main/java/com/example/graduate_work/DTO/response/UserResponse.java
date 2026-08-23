@@ -2,16 +2,13 @@ package com.example.graduate_work.DTO.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import org.springframework.context.annotation.Role;
+import com.example.graduate_work.model.Role;
 
 @Data
 @Schema(description = "Информация о пользователе")
 public class UserResponse {
-    @Schema(name = "id", example = "1", type = "integer", format = "int32")
+    @Schema(name = "id", example = "1", type = "integer")
     private Integer id;
-
-    @Schema(name = "email", example = "user@example.com")
-    private String email;
 
     @Schema(name = "firstName", example = "Иван")
     private String firstName;
@@ -23,7 +20,7 @@ public class UserResponse {
     private String phone;
 
     @Schema(name = "role", example = "USER", allowableValues = {"USER", "ADMIN"})
-    private Role role;
+    private Role role; // ✅ не Spring, а свой enum
 
     @Schema(name = "image", example = "/images/user1.jpg")
     private String image;
