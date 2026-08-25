@@ -10,8 +10,8 @@ import lombok.Data;
 @Schema(description = "Данные для регистрации пользователя")
 public class RegisterDto {
     @Size(min = 4, max = 32)
-    @Schema(name = "username", example = "user123")
-    private String username;
+    @Schema(name = "login", example = "user123")
+    private String login;
 
     @Size(min = 8, max = 16)
     @Schema(name = "password", example = "secret123")

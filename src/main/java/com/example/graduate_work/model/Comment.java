@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 
@@ -15,7 +16,7 @@ import java.time.Instant;
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer pk;
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ad_id", nullable = false)
@@ -26,6 +27,6 @@ public class Comment {
     private User author;
 
     private String text;
-    @Column(columnDefinition = "BIGINT")
-    private Long createdAt = Instant.now().toEpochMilli();
+    @CreationTimestamp
+    private Instant createdAt;
 }

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface AdRepository extends JpaRepository<Ad, Integer> {
+public interface AdRepository extends JpaRepository<Ad, Long> {
 
-    List<Ad> findByAuthorId(Integer authorId);
+    List<Ad> findByAuthorId(Long authorId);
 }
