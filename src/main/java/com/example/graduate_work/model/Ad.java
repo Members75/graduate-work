@@ -26,11 +26,11 @@ public class Ad {
     private String title;
 
     @Column(name = "price", nullable = false, precision = 10, scale = 2)
-    private Double price; // DECIMAL(10,2) в БД
+    private Double price;
 
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "image_url", length = 255)
-    private String imageUrl;
+    @Column(name = "image_path", length = 255)
+    private String imagePath;
 }

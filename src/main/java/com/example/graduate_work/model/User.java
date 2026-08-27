@@ -38,6 +38,9 @@ public class User {
     @Column(name = "phone", length = 30)
     private String phone;
 
+    @Column(name = "avatar_path", length = 255)
+    private String avatarPath;
+
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Ad> ads = new ArrayList<>();
 
