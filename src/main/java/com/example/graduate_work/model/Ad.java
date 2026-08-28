@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.Instant;
 
 @Entity
 @Table(name = "ads")
@@ -25,12 +28,16 @@ public class Ad {
     @Column(name = "title", nullable = false, length = 150)
     private String title;
 
-    @Column(name = "price", nullable = false, precision = 10, scale = 2)
-    private Double price;
+    @Column(name = "price", nullable = false)
+    private Integer price;
 
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
     @Column(name = "image_path", length = 255)
     private String imagePath;
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private Instant createdAt;
 }

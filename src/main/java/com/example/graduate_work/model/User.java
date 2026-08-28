@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
+import com.example.graduate_work.model.Role;
 
 @Entity
 @Table(name = "users")

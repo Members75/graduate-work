@@ -1,6 +1,9 @@
 package com.example.graduate_work.controller;
 
 import com.example.graduate_work.DTO.request.CreateOrUpdateAdDto;
+import com.example.graduate_work.DTO.response.AdResponse;
+import com.example.graduate_work.DTO.response.AdsListResponse;
+import com.example.graduate_work.DTO.response.ExtendedAdResponse;
 import com.example.graduate_work.constant.ApiPath;
 import com.example.graduate_work.service.AdService;
 import com.example.graduate_work.service.ImageService;
@@ -27,81 +30,69 @@ public class AdController {
     private final AdService adService;
     private final ImageService imageService;
 
-    @Operation(summary = "Создание объявления с изображением", operationId = "createAdWithImage")
+    @Operation(summary = "Создание объявления", operationId = "addAd")
     @ApiResponse(responseCode = "201", description = "Created",
-            content = @Content(schema = @Schema(type = "integer", format = "int64", example = "123")))
+            content = @Content(schema = @Schema(implementation = AdResponse.class)))
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Long> createAdWithImage(
+    public ResponseEntity<AdResponse> createAd(
             @RequestPart("data") @Valid CreateOrUpdateAdDto data,
             @RequestPart(value = "image", required = false) MultipartFile image) throws IOException {
 
-        var ad = adService.createAd(data);
-        Long newId = ad.getId();
+        AdResponse response = adService.createAd(data);
 
         if (image != null && !image.isEmpty()) {
-            imageService.uploadAdImage(newId, image);
+            imageService.uploadAdImage(response.getPk().longValue(), image);
         }
-
-        return ResponseEntity.status(201).body(newId);
+        return ResponseEntity.status(201).body(response);
     }
 
-    @Operation(summary = "Получение списка объявлений", operationId = "listAds")
+    @Operation(summary = "Получение всех объявлений", operationId = "getAds")
     @ApiResponse(responseCode = "200", description = "OK",
-            content = @Content(schema = @Schema(implementation = com.example.graduate_work.DTO.response.AdsListResponse.class)))
+            content = @Content(schema = @Schema(implementation = AdsListResponse.class)))
     @GetMapping
-    public ResponseEntity<com.example.graduate_work.DTO.response.AdsListResponse> listAds() {
-        var response = new com.example.graduate_work.DTO.response.AdsListResponse();
-        response.setCount(0);
-        // TODO: здесь вернуть реальный список из AdService.findAll()
-        return ResponseEntity.ok(response);
+    public ResponseEntity<AdsListResponse> getAllAds() {
+        return ResponseEntity.ok(adService.getAllAds());
     }
 
-    @Operation(summary = "Получение собственных объявлений пользователя", operationId = "listMyAds")
+    @Operation(summary = "Получение объявлений авторизованного пользователя", operationId = "getAdsMe")
     @ApiResponse(responseCode = "200", description = "OK",
-            content = @Content(schema = @Schema(implementation = com.example.graduate_work.DTO.response.AdsListResponse.class)))
+            content = @Content(schema = @Schema(implementation = AdsListResponse.class)))
     @GetMapping(ApiPath.PATH_ADS_ME)
-    public ResponseEntity<com.example.graduate_work.DTO.response.AdsListResponse> getMyAds() {
-        var response = new com.example.graduate_work.DTO.response.AdsListResponse();
-        response.setCount(0);
-        // TODO: вернуть список объявлений текущего пользователя из AdService.findByAuthor()
-        return ResponseEntity.ok(response);
+    public ResponseEntity<AdsListResponse> getMyAds() {
+        return ResponseEntity.ok(adService.getMyAds());
     }
 
-    @Operation(summary = "Получение расширенных данных объявления", operationId = "getAdExtended")
+    @Operation(summary = "Получение информации об объявлении", operationId = "getAds")
     @ApiResponse(responseCode = "200", description = "OK",
-            content = @Content(schema = @Schema(implementation = com.example.graduate_work.DTO.response.ExtendedAdResponse.class)))
+            content = @Content(schema = @Schema(implementation = ExtendedAdResponse.class)))
     @GetMapping(ApiPath.PATH_ADS_ID)
-    public ResponseEntity<com.example.graduate_work.DTO.response.ExtendedAdResponse> getAd(@PathVariable Long id) {
-        // TODO: получить Ad по ID и вернуть в DTO
-        return ResponseEntity.ok(new com.example.graduate_work.DTO.response.ExtendedAdResponse());
+    public ResponseEntity<ExtendedAdResponse> getAd(@PathVariable Long id) {
+        return ResponseEntity.ok(adService.getAdById(id));
     }
 
-    @Operation(summary = "Частичное обновление объявления", operationId = "patchAd")
+    @Operation(summary = "Обновление объявления", operationId = "updateAds")
     @ApiResponse(responseCode = "200", description = "OK",
-            content = @Content(schema = @Schema(implementation = com.example.graduate_work.DTO.response.AdResponse.class)))
+            content = @Content(schema = @Schema(implementation = AdResponse.class)))
     @PatchMapping(ApiPath.PATH_ADS_ID)
-    public ResponseEntity<com.example.graduate_work.DTO.response.AdResponse> patchAd(@PathVariable Long id,
-                                                                                     @Valid @RequestBody CreateOrUpdateAdDto dto) {
-        var response = new com.example.graduate_work.DTO.response.AdResponse();
-        response.setPk(id);
-        // TODO: реализовать частичное обновление через AdService
-        return ResponseEntity.ok(response);
+    public ResponseEntity<AdResponse> updateAd(@PathVariable Long id,
+                                               @Valid @RequestBody CreateOrUpdateAdDto dto) {
+        return ResponseEntity.ok(adService.updateAd(id, dto));
     }
 
-    @Operation(summary = "Загрузка изображения для объявления", operationId = "uploadAdImage")
+    @Operation(summary = "Удаление объявления", operationId = "removeAd")
     @ApiResponse(responseCode = "204", description = "No Content")
+    @DeleteMapping(ApiPath.PATH_ADS_ID)
+    public ResponseEntity<Void> deleteAd(@PathVariable Long id) {
+        adService.deleteAd(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Обновление картинки объявления", operationId = "updateAdsImage")
+    @ApiResponse(responseCode = "200", description = "OK")
     @PostMapping(value = ApiPath.PATH_ADS_IMAGE, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> uploadAdImage(@PathVariable Long id,
                                               @RequestPart("image") MultipartFile image) throws IOException {
         imageService.uploadAdImage(id, image);
-        return ResponseEntity.noContent().build();
-    }
-
-    @Operation(summary = "Удаление объявления", operationId = "deleteAd")
-    @ApiResponse(responseCode = "204", description = "No Content")
-    @DeleteMapping(ApiPath.PATH_ADS_ID)
-    public ResponseEntity<Void> deleteAd(@PathVariable Long id) {
-        // TODO: удалить через AdService
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok().build();
     }
 }

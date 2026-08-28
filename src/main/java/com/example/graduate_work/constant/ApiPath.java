@@ -13,6 +13,6 @@ public class ApiPath {
     public static final String PATH_ADS_ID = "/{id}";
     public static final String PATH_ADS_ME = "/me";
     public static final String PATH_ADS_IMAGE = "/{id}/image";
-    public static final String PATH_ADS_COMMENTS = "/{id}/comments";
+    public static final String PATH_ADS_COMMENTS = "/{adId}/comments";
     public static final String PATH_ADS_COMMENT_BY_IDS = "/{adId}/comments/{commentId}";
 }

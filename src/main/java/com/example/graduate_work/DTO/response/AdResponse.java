@@ -2,13 +2,12 @@ package com.example.graduate_work.DTO.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import java.math.BigDecimal;
 
 @Data
 @Schema(description = "Ответ по объявлению")
 public class AdResponse {
     @Schema(name = "pk", example = "123")
-    private Integer pk;
+    private Long pk;  // было Integer — исправлено на Long
 
     @Schema(name = "title", example = "Продам велосипед")
     private String title;
@@ -20,7 +19,7 @@ public class AdResponse {
     private String description;
 
     @Schema(name = "authorId", example = "42")
-    private Integer authorId;
+    private Long authorId;  // тоже Long для согласованности
 
     @Schema(name = "imagePath", example = "ads/abc-123.jpg")
     private String imagePath;
